@@ -1,145 +1,550 @@
+
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Salon AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon AI | Luxury Beauty</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
-    body {
-      background: #111111;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-    }
+:root{
+  --bg:#faf8f3;
+  --white:#fff;
+  --gold:#c5a46d;
+  --gold2:#a8894f;
+  --text:#27231e;
+  --muted:#847d73;
+  --border:#e9e1d5;
+}
 
-    header {
-      padding: 25px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #333;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',sans-serif;
+}
+body.en{font-family:'Vazirmatn',sans-serif}
+button,input,select,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
 
-    .logo {
-      color: #d4af75;
-      font-size: 24px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
+header{
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  letter-spacing:1px;
+}
+.logo span{color:var(--gold2)}
+nav{display:flex;align-items:center;gap:25px}
+nav a{font-size:13px;color:#625b51}
+nav a:hover{color:var(--gold2)}
+.lang{
+  background:#fff;
+  border:1px solid var(--gold);
+  border-radius:3px;
+  padding:8px 13px;
+  font-size:12px;
+  color:var(--gold2);
+}
 
-    nav a {
-      color: #ffffff;
-      text-decoration: none;
-      margin-left: 15px;
-      font-size: 14px;
-    }
+.hero{
+  padding:65px 7%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:55px;
+  min-height:570px;
+}
+.hero-text{max-width:560px}
+.eyebrow{
+  color:var(--gold2);
+  letter-spacing:2px;
+  font-size:11px;
+  display:block;
+  margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(38px,5.5vw,68px);
+  font-weight:500;
+  line-height:1.55;
+  margin-bottom:20px;
+}
+.hero h1 span{color:var(--gold2)}
+.hero p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:2.4;
+  margin-bottom:30px;
+}
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:white;
+  padding:13px 28px;
+  border:none;
+  border-radius:3px;
+  font-size:14px;
+  transition:.25s;
+}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold2);
+}
+.btn-outline:hover{background:var(--gold);color:white}
+.hero-img{
+  min-height:440px;
+  background:
+    linear-gradient(to top,#00000010,transparent),
+    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85')
+    center/cover;
+}
 
-    .hero {
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 30px 20px;
-    }
+.section{padding:80px 7%}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title .eyebrow{margin-bottom:10px}
+.section-title h2{
+  font-size:32px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+.section-title p{color:var(--muted);font-size:13px}
 
-    .hero h1 {
-      font-size: 45px;
-      margin-bottom: 20px;
-    }
+.services{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.service{
+  background:white;
+  border:1px solid var(--border);
+  padding:30px 25px;
+  transition:.25s;
+}
+.service:hover{transform:translateY(-4px);border-color:var(--gold)}
+.service .icon{font-size:28px;color:var(--gold2);margin-bottom:17px}
+.service h3{font-size:17px;margin-bottom:12px}
+.service p{color:var(--muted);font-size:13px;line-height:2.1}
 
-    .hero h1 span {
-      color: #d4af75;
-    }
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+  background:white;
+}
+.about-img{
+  min-height:390px;
+  background:
+    url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85')
+    center/cover;
+}
+.about-text h2{font-size:33px;font-weight:500;line-height:1.8;margin-bottom:18px}
+.about-text h2 span{color:var(--gold2)}
+.about-text p{color:var(--muted);font-size:14px;line-height:2.5}
+.stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.stats strong{display:block;color:var(--gold2);font-size:22px}
+.stats small{color:var(--muted);font-size:12px}
 
-    .hero p {
-      color: #bbbbbb;
-      font-size: 17px;
-      line-height: 1.8;
-      max-width: 500px;
-      margin-bottom: 30px;
-    }
+.booking-wrap{
+  background:#f0ebe2;
+  padding:55px 25px;
+  border:1px solid #e4d8c5;
+}
+.booking-wrap h2{text-align:center;font-size:30px;font-weight:500;margin-bottom:12px}
+.booking-wrap>p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:30px}
+.booking-form{
+  max-width:650px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.booking-form input,.booking-form select{
+  padding:14px;
+  border:1px solid #dfd5c6;
+  background:#fff;
+  border-radius:3px;
+  outline:none;
+  width:100%;
+}
+.booking-form input:focus,.booking-form select:focus{border-color:var(--gold)}
+.booking-form .full{grid-column:1/-1}
+.pay-options{
+  grid-column:1/-1;
+  background:white;
+  padding:18px;
+  border:1px solid var(--border);
+}
+.pay-options p{font-size:13px;margin-bottom:12px}
+.pay-options label{display:block;margin:10px 0;font-size:13px}
+.pay-options input{width:auto;margin-inline-end:8px}
+.booking-form button{grid-column:1/-1}
 
-    .button {
-      display: inline-block;
-      background: #d4af75;
-      color: #111111;
-      padding: 15px 30px;
-      text-decoration: none;
-      border-radius: 4px;
-      font-weight: bold;
-    }
+footer{
+  background:#27231e;
+  color:#e7dfd3;
+  padding:35px 7%;
+  text-align:center;
+  font-size:12px;
+}
+footer .logo{margin-bottom:10px;color:white}
+footer .logo span{color:var(--gold)}
+footer p{color:#c6bbac;line-height:2.3}
 
-    .services {
-      padding: 60px 20px;
-      text-align: center;
-      background: #191919;
-    }
+/* AI CHAT */
+.chat-toggle{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  border:none;
+  background:var(--gold);
+  color:white;
+  font-size:23px;
+  box-shadow:0 6px 25px #0002;
+  z-index:50;
+}
+.chat-box{
+  position:fixed;
+  bottom:90px;
+  right:20px;
+  width:min(350px,calc(100vw - 40px));
+  height:430px;
+  background:white;
+  border:1px solid var(--border);
+  box-shadow:0 12px 40px #0002;
+  z-index:50;
+  display:none;
+  flex-direction:column;
+}
+.chat-box.open{display:flex}
+.chat-head{
+  background:#27231e;
+  color:white;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.chat-head small{color:#d7c6a5}
+.chat-head button{border:none;background:none;color:white;font-size:20px}
+.chat-messages{
+  padding:15px;
+  flex:1;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.msg{
+  background:#f5f1e9;
+  border-radius:10px;
+  padding:11px 13px;
+  max-width:90%;
+  font-size:13px;
+  line-height:1.9;
+}
+.msg.user{background:#d9c49b;align-self:flex-end}
+.chat-input{
+  display:flex;
+  border-top:1px solid var(--border);
+}
+.chat-input input{
+  flex:1;
+  border:0;
+  outline:0;
+  padding:13px;
+  min-width:0;
+}
+.chat-input button{
+  border:0;
+  background:var(--gold);
+  color:white;
+  padding:0 18px;
+}
 
-    .services h2 {
-      color: #d4af75;
-      margin-bottom: 20px;
-      font-size: 28px;
-    }
+body[dir="rtl"] header,body[dir="rtl"] nav{direction:rtl}
+body[dir="rtl"] .chat-box{right:auto;left:20px}
+body[dir="rtl"] .chat-toggle{right:auto;left:22px}
+body[dir="rtl"] .hero-text,body[dir="rtl"] .about-text{text-align:right}
+body[dir="ltr"] .hero-text,body[dir="ltr"] .about-text{text-align:left}
 
-    .services p {
-      color: #bbbbbb;
-      line-height: 1.8;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #888888;
-      border-top: 1px solid #333;
-    }
-  </style>
+@media(max-width:750px){
+  header{padding:15px 5%;flex-wrap:wrap;gap:15px}
+  nav{gap:12px}
+  nav a{font-size:11px}
+  .hero{grid-template-columns:1fr;padding:45px 6%;gap:30px}
+  .hero-img{min-height:330px}
+  .services{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:25px}
+  .about-img{min-height:300px}
+  .section{padding:60px 6%}
+  .booking-form{grid-template-columns:1fr}
+  .booking-form .full,.booking-form button{grid-column:1}
+}
+</style>
 </head>
 
-<body>
+<body dir="ltr">
 
-  <header>
-    <div class="logo">SALON AI</div>
+<header>
+  <div class="logo">Salon <span>AI.</span></div>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-    </nav>
-  </header>
+  <nav>
+    <a href="#home" data-de="Home" data-fa="خانه">Home</a>
+    <a href="#services" data-de="Services" data-fa="خدمات">Services</a>
+    <a href="#about" data-de="Über uns" data-fa="درباره ما">Über uns</a>
+    <a href="#booking" data-de="Termin" data-fa="رزرو">Termin</a>
+  </nav>
 
-  <section class="hero" id="home">
-    <h1>Beauty meets <span>Elegance</span></h1>
+  <button class="lang" onclick="toggleLanguage()">فارسی / DE</button>
+</header>
 
-    <p>
-      Discover your beauty.
-      Experience luxury, care and style
-      in a modern salon designed for you.
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="eyebrow" data-de="LUXURY BEAUTY EXPERIENCE" data-fa="تجربه لوکس زیبایی">LUXURY BEAUTY EXPERIENCE</span>
+
+    <h1 data-de-html="Your beauty.<br><span>Our passion.</span>" data-fa-html="زیبایی شما،<br><span>هنر ماست.</span>">
+      Your beauty.<br><span>Our passion.</span>
+    </h1>
+
+    <p data-de="Discover beauty, elegance and personalised care. We create a unique experience just for you." data-fa="زیبایی، ظرافت و مراقبت اختصاصی را تجربه کنید. ما تجربه‌ای متفاوت و متناسب با شما خلق می‌کنیم.">
+      Discover beauty, elegance and personalised care. We create a unique experience just for you.
     </p>
 
-    <a href="#services" class="button">Discover Our Services</a>
-  </section>
+    <a href="#booking" class="btn" data-de="Book an appointment" data-fa="رزرو وقت">Book an appointment</a>
+  </div>
 
-  <section class="services" id="services">
-    <h2>Our Services</h2>
+  <div class="hero-img"></div>
+</section>
 
-    <p>
-      Hair styling, beauty treatments
-      and a unique experience.
-      <br>
-      Your beauty, our passion.
+<section class="section" id="services">
+  <div class="section-title">
+    <span class="eyebrow" data-de="OUR SERVICES" data-fa="خدمات ما">OUR SERVICES</span>
+    <h2 data-de="Beauty & Care" data-fa="زیبایی و مراقبت">Beauty & Care</h2>
+    <p data-de="Your beauty deserves special attention." data-fa="زیبایی شما شایسته توجهی ویژه است.">Your beauty deserves special attention.</p>
+  </div>
+
+  <div class="services">
+    <div class="service">
+      <div class="icon">✂</div>
+      <h3 data-de="Haircut & Styling" data-fa="کوتاهی و استایل مو">Haircut & Styling</h3>
+      <p data-de="Individual cuts and styling tailored to your look." data-fa="کوتاهی و استایل اختصاصی متناسب با چهره شما.">Individual cuts and styling tailored to your look.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">✧</div>
+      <h3 data-de="Hair Colour" data-fa="رنگ و لایت">Hair Colour</h3>
+      <p data-de="Beautiful colours and modern techniques for your hair." data-fa="رنگ‌های زیبا و تکنیک‌های مدرن برای موهای شما.">Beautiful colours and modern techniques for your hair.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">❀</div>
+      <h3 data-de="Hair Treatments" data-fa="مراقبت و احیای مو">Hair Treatments</h3>
+      <p data-de="Care and treatments for healthy, radiant hair." data-fa="مراقبت و رسیدگی برای موهایی سالم و درخشان.">Care and treatments for healthy, radiant hair.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">◇</div>
+      <h3 data-de="Manicure & Pedicure" data-fa="مانیکور و پدیکور">Manicure & Pedicure</h3>
+      <p data-de="Elegant nail care with attention to every detail." data-fa="رسیدگی ظریف و حرفه‌ای به ناخن‌ها.">Elegant nail care with attention to every detail.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">✿</div>
+      <h3 data-de="Skin Care" data-fa="مراقبت از پوست">Skin Care</h3>
+      <p data-de="Relaxing treatments for your skin and wellbeing." data-fa="خدمات آرامش‌بخش برای پوست و حس خوب شما.">Relaxing treatments for your skin and wellbeing.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon">♕</div>
+      <h3 data-de="Make-up" data-fa="میکاپ">Make-up</h3>
+      <p data-de="Professional make-up for your special moments." data-fa="آرایش حرفه‌ای برای لحظات خاص شما.">Professional make-up for your special moments.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="about-img"></div>
+
+  <div class="about-text">
+    <span class="eyebrow" data-de="ABOUT SALON AI" data-fa="درباره SALON AI">ABOUT SALON AI</span>
+
+    <h2 data-de-html="Beauty is a feeling.<br><span>Not just a look.</span>" data-fa-html="زیبایی یک حس است،<br><span>نه فقط یک ظاهر.</span>">
+      Beauty is a feeling.<br><span>Not just a look.</span>
+    </h2>
+
+    <p data-de="We believe beauty is personal. Our goal is to create a calm, elegant and professional experience where quality and your individual wishes come first." data-fa="ما باور داریم زیبایی هر فرد منحصربه‌فرد است. هدف ما ایجاد تجربه‌ای آرام، شیک و حرفه‌ای است؛ جایی که کیفیت و خواسته‌های شما در اولویت قرار دارد.">
+      We believe beauty is personal. Our goal is to create a calm, elegant and professional experience where quality and your individual wishes come first.
     </p>
-  </section>
 
-  <footer>
-    © 2026 Salon AI — All rights reserved.
-  </footer>
+    <div class="stats">
+      <div><strong>VIP</strong><small data-de="Personal experience" data-fa="تجربه اختصاصی">Personal experience</small></div>
+      <div><strong>AI</strong><small data-de="Smart assistant" data-fa="دستیار هوشمند">Smart assistant</small></div>
+      <div><strong>Beauty</strong><small data-de="With love" data-fa="با عشق">With love</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="booking-wrap">
+    <h2 data-de="Book your appointment" data-fa="رزرو وقت">Book your appointment</h2>
+    <p data-de="Choose your service and send us your appointment request." data-fa="خدمات و زمان موردنظرتان را انتخاب و درخواست خود را ارسال کنید.">Choose your service and send us your appointment request.</p>
+
+    <form class="booking-form" onsubmit="submitBooking(event)">
+      <input id="customerName" required placeholder="Name / نام" data-de-placeholder="Your name" data-fa-placeholder="نام شما">
+
+      <input id="customerPhone" required placeholder="Phone / تلفن" data-de-placeholder="Phone number" data-fa-placeholder="شماره تلفن">
+
+      <select id="serviceChoice" required>
+        <option value="" data-de="Choose a service" data-fa="انتخاب خدمات">Choose a service</option>
+        <option data-de="Haircut & Styling" data-fa="کوتاهی و استایل مو">Haircut & Styling</option>
+        <option data-de="Hair Colour" data-fa="رنگ و لایت">Hair Colour</option>
+        <option data-de="Hair Treatments" data-fa="احیای مو">Hair Treatments</option>
+        <option data-de="Manicure & Pedicure" data-fa="مانیکور و پدیکور">Manicure & Pedicure</option>
+        <option data-de="Skin Care" data-fa="مراقبت از پوست">Skin Care</option>
+        <option data-de="Make-up" data-fa="میکاپ">Make-up</option>
+      </select>
+
+      <input type="date" id="bookingDate" required>
+
+      <div class="pay-options full">
+        <p data-de="Payment option (demo)" data-fa="روش پرداخت (نسخه آزمایشی)">Payment option (demo)</p>
+        <label><input type="radio" name="payment" value="in_person" checked>
+          <span data-de="Pay at the salon" data-fa="پرداخت در سالن">Pay at the salon</span>
+        </label>
+        <label><input type="radio" name="payment" value="online">
+          <span data-de="Online payment (coming soon)" data-fa="پرداخت آنلاین (به‌زودی)">Online payment (coming soon)</span>
+        </label>
+      </div>
+
+      <button class="btn" type="submit" data-de="Send booking request" data-fa="ارسال درخواست رزرو">Send booking request</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Salon <span>AI.</span></div>
+  <p data-de="Beauty • Elegance • Care" data-fa="زیبایی • ظرافت • مراقبت">Beauty • Elegance • Care</p>
+  <p>© Salon AI</p>
+</footer>
+
+<!-- AI CHAT -->
+<button class="chat-toggle" onclick="toggleChat()" aria-label="AI chat">✦</button>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-head">
+    <div>
+      <strong>Salon AI</strong><br>
+      <small data-de="Beauty assistant · Demo" data-fa="دستیار زیبایی · آزمایشی">Beauty assistant · Demo</small>
+    </div>
+    <button onclick="toggleChat()">×</button>
+  </div>
+
+  <div class="chat-messages" id="messages">
+    <div class="msg" data-de="Hello! I'm the Salon AI beauty assistant. Ask me about our services or booking." data-fa="سلام! من دستیار زیبایی Salon AI هستم. درباره خدمات یا رزرو از من سؤال بپرسید.">
+      Hello! I'm the Salon AI beauty assistant. Ask me about our services or booking.
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+let currentLang = 'de';
+
+const translations = {
+  de: {
+    hello: "Hello! I'm the Salon AI beauty assistant. Ask me about our services or booking.",
+    booking: "Your booking request is prepared. This demo does not send it to the salon yet.",
+    ai: "I'm the demo assistant. I can help with basic questions about salon services. For personalised advice, please contact the salon directly.",
+    placeholder: "Type a message..."
+  },
+  fa: {
+    hello: "سلام! من دستیار زیبایی Salon AI هستم. درباره خدمات یا رزرو از من سؤال بپرسید.",
+    booking: "درخواست رزرو شما آماده شده؛ اما این نسخه آزمایشی هنوز آن را برای سالن ارسال نمی‌کند.",
+    ai: "من دستیار آزمایشی سایت هستم و می‌توانم درباره خدمات سالن راهنمایی اولیه بدهم. برای مشاوره تخصصی با سالن تماس بگیرید.",
+    placeholder: "پیامت را بنویس..."
+  }
+};
+
+function toggleLanguage(){
+  currentLang = currentLang === 'de' ? 'fa' : 'de';
+  const isFa = currentLang === 'fa';
+
+  document.documentElement.lang = isFa ? 'fa' : 'de';
+  document.body.dir = isFa ? 'rtl' : 'ltr';
+  document.body.classList.toggle('fa',isFa);
+
+  document.querySelectorAll('[data-de]').forEach(el=>{
+    el.textContent = el.getAttribute(isFa?'data-fa':'data-de');
+  });
+
+  document.querySelectorAll('[data-de-html]').forEach(el=>{
+    el.innerHTML = el.getAttribute(isFa?'data-fa-html':'data-de-html');
+  });
+
+  document.querySelectorAll('[data-de-placeholder]').forEach(el=>{
+    el.placeholder = el.getAttribute(isFa?'data-fa-placeholder':'data-de-placeholder');
+  });
+
+  document.getElementById('chatInput').placeholder = translations[currentLang].placeholder;
+}
+
+function toggleChat(){
+  document.getElementById('chatBox').classList.toggle('open');
+}
+
+function sendMessage(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text)return;
+
+  const messages = document.getElementById('messages');
+
+  const userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.textContent = text;
+  messages.appendChild(userMsg);
+
+  input.value='';
+
+  setTimeout(()=>{
+    const bot = document.createElement('div');
+    bot.className='msg';
+    bot.textContent=translations[currentLang].ai;
+    messages.appendChild(bot);
+    messages.scrollTop=messages.scrollHeight;
+  },500);
+
+  messages.scrollTop=messages.scrollHeight;
+}
+
+function submitBooking(event){
+  event.preventDefault();
+  alert(translations[currentLang].booking);
+}
+</script>
 
 </body>
   </html>
